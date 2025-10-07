@@ -1,0 +1,13 @@
+window.addEventListener("load", () => {
+  const setPremiumTag = () => {
+    if (window.WTN?.OneSignal?.setTags) {
+      WTN.OneSignal.setTags({ type: 'PREMIUM' });
+      console.log("✅ PREMIUM tag set on page load");
+    } else {
+      console.warn("❌ WTN.OneSignal not ready yet, retrying...");
+      setTimeout(setPremiumTag, 200); // keep retrying every 200ms until ready
+    }
+  };
+
+  setPremiumTag();
+});
